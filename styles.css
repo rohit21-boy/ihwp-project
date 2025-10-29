@@ -1,0 +1,86 @@
+/* IHWP - Styles */
+:root {
+  --bg: #0b1220;
+  --surface: #11182a;
+  --card: #161f34;
+  --text: #e9eef9;
+  --muted: #a8b3cf;
+  --primary: #7aa2ff;
+  --primary-600: #5d88ff;
+  --danger: #ff6b6b;
+  --ok: #34d399;
+  --warning: #f59e0b;
+  --ring: rgba(122,162,255,0.35);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg, #0b1220 0%, #0e1730 100%);
+  color: var(--text);
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.site-header { border-bottom: 1px solid #223055; background: rgba(10,16,30,0.7); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; }
+.brand { margin: 0; font-size: 20px; letter-spacing: 0.5px; }
+.nav { list-style: none; display: flex; gap: 16px; margin: 0; padding: 0; }
+.nav a { color: var(--muted); text-decoration: none; padding: 10px 12px; border-radius: 8px; }
+.nav a[aria-current="page"], .nav a:hover { color: var(--text); background: #1a2645; }
+
+.auth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; padding-top: 24px; }
+.card { background: var(--card); border: 1px solid #23345d; border-radius: 14px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+.card h2 { margin-top: 0; font-size: 18px; }
+
+label { display: grid; gap: 6px; margin-bottom: 14px; color: var(--muted); font-size: 14px; }
+input, select, textarea { background: #0e1630; color: var(--text); border: 1px solid #273a6b; border-radius: 10px; padding: 10px 12px; font-size: 14px; outline: none; }
+input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--ring); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #1a2a55; color: var(--text); border: 1px solid #2a3f77; padding: 10px 14px; border-radius: 10px; cursor: pointer; }
+.btn:hover { filter: brightness(1.1); }
+.btn.primary { background: var(--primary); color: #0a1020; border-color: var(--primary-600); font-weight: 600; }
+.btn.danger { background: #3b1f2a; border-color: #6b2332; color: #ffd7df; }
+
+.muted { color: var(--muted); font-size: 13px; min-height: 18px; }
+.tag { background: #1d2950; color: var(--text); border: 1px solid #2d4282; border-radius: 999px; padding: 4px 10px; font-size: 12px; }
+
+.grid { display: grid; gap: 16px; }
+.grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+.section-title { display: flex; align-items: center; justify-content: space-between; margin: 14px 0; }
+
+.stat { background: #132044; border: 1px solid #243a74; border-radius: 12px; padding: 14px; }
+.stat .value { font-size: 22px; font-weight: 700; }
+.stat .label { color: var(--muted); font-size: 12px; }
+.stat.ok { border-color: #245f4a; background: #112d24; }
+.stat.warn { border-color: #6b531c; background: #2c2411; }
+.stat.bad { border-color: #6b2631; background: #2c1218; }
+
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { text-align: left; padding: 10px; border-bottom: 1px solid #23345d; }
+.table th { color: var(--muted); font-weight: 600; }
+
+.site-footer { border-top: 1px solid #223055; margin-top: 30px; color: var(--muted); font-size: 13px; }
+
+.inline { display: inline-flex; gap: 8px; align-items: center; }
+.right { margin-left: auto; }
+.center { text-align: center; }
+.hidden { display: none !important; }
+
+/* Forms layout helpers */
+.form-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+.col-6 { grid-column: span 6; }
+.col-4 { grid-column: span 4; }
+.col-3 { grid-column: span 3; }
+.col-12 { grid-column: span 12; }
+
+@media (max-width: 640px) {
+  .container { padding: 16px; }
+  .form-row { grid-template-columns: 1fr; }
+  .col-6, .col-4, .col-3, .col-12 { grid-column: 1 / -1; }
+}
+
+

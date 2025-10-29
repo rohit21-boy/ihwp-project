@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IHWP Assessment & Results</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">IHWP</h1>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="results.html" aria-current="page">Results</a></li>
+          <li><a href="diet-chart.html">Diet</a></li>
+          <li><a href="yoga-routine.html">Yoga</a></li>
+          <li><a href="schedule.html">Schedule</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="card">
+      <h2>Your Assessment</h2>
+      <form id="assessmentForm" class="grid">
+        <div class="form-row">
+          <h3 class="col-12">Physical (Prakriti - Vata/Pitta/Kapha)</h3>
+          <label class="col-4">Body Frame
+            <select name="bodyFrame" required>
+              <option value="light">Light</option>
+              <option value="medium">Medium</option>
+              <option value="heavy">Heavy</option>
+            </select>
+          </label>
+          <label class="col-4">Skin Type
+            <select name="skin" required>
+              <option value="dry">Dry</option>
+              <option value="warm">Warm/Rosy</option>
+              <option value="oily">Oily</option>
+            </select>
+          </label>
+          <label class="col-4">Appetite
+            <select name="appetite" required>
+              <option value="variable">Variable</option>
+              <option value="strong">Strong</option>
+              <option value="slow">Slow</option>
+            </select>
+          </label>
+          <label class="col-4">Climate Sensitivity
+            <select name="climate" required>
+              <option value="cold">Sensitive to cold</option>
+              <option value="heat">Sensitive to heat</option>
+              <option value="damp">Sensitive to damp</option>
+            </select>
+          </label>
+          <label class="col-4">Energy Pattern
+            <select name="energy" required>
+              <option value="bursts">Bursts</option>
+              <option value="steadyHigh">Steady high</option>
+              <option value="steadyLow">Steady low</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <h3 class="col-12">Mental (Gunas - Sattva/Rajas/Tamas)</h3>
+          <label class="col-4">Mood Tendency
+            <select name="mood" required>
+              <option value="calm">Calm/Balanced</option>
+              <option value="driven">Driven/Agitated</option>
+              <option value="dull">Dull/Low</option>
+            </select>
+          </label>
+          <label class="col-4">Sleep
+            <select name="sleep" required>
+              <option value="deep">Deep/Restorative</option>
+              <option value="interrupted">Interrupted</option>
+              <option value="excessive">Excessive/Heavy</option>
+            </select>
+          </label>
+          <label class="col-4">Focus
+            <select name="focus" required>
+              <option value="clear">Clear/Stable</option>
+              <option value="scattered">Scattered/Overactive</option>
+              <option value="sluggish">Sluggish</option>
+            </select>
+          </label>
+          <label class="col-4">Social
+            <select name="social" required>
+              <option value="compassionate">Compassionate</option>
+              <option value="competitive">Competitive</option>
+              <option value="withdrawn">Withdrawn</option>
+            </select>
+          </label>
+          <label class="col-4">Stress Response
+            <select name="stress" required>
+              <option value="mindful">Mindful</option>
+              <option value="reactive">Reactive</option>
+              <option value="avoidant">Avoidant</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="inline">
+          <button class="btn primary" type="submit">Compute Results</button>
+          <span class="muted" id="assessMsg" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>Personalized Result</h2>
+      </div>
+      <div id="resultOut" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> IHWP</p>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="assessment.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.addEventListener('DOMContentLoaded', () => {
+      IHWPAuth.requireAuth();
+      const form = document.getElementById('assessmentForm');
+      const out = document.getElementById('resultOut');
+      const msg = document.getElementById('assessMsg');
+
+      // Prefill with last assessment if any
+      const last = IHWPA.getLastResults();
+      if (last) {
+        IHWPA.renderSummary(out, last);
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const res = IHWPA.computeResults(form);
+        IHWPA.saveResultsToProfile(res);
+        IHWPA.renderSummary(out, res);
+        msg.textContent = 'Results updated.';
+        setTimeout(() => (msg.textContent = ''), 2000);
+      });
+    });
+  </script>
+</body>
+</html>
+
+

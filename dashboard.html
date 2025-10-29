@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IHWP Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">IHWP</h1>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a href="diet-chart.html">Diet</a></li>
+          <li><a href="yoga-routine.html">Yoga</a></li>
+          <li><a href="schedule.html">Schedule</a></li>
+          <li><button id="logoutBtn" class="btn danger">Logout</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="card">
+      <div class="section-title">
+        <h2>Welcome, <span id="userName">User</span></h2>
+        <div class="inline right">
+          <a class="btn primary" href="results.html">Take Assessment</a>
+        </div>
+      </div>
+      <div class="grid cols-3">
+        <div class="stat" id="stat-phys">
+          <div class="value" id="physType">—</div>
+          <div class="label">Physical Prakriti</div>
+        </div>
+        <div class="stat" id="stat-ment">
+          <div class="value" id="mentType">—</div>
+          <div class="label">Mental Prakriti</div>
+        </div>
+        <div class="stat" id="stat-goal">
+          <div class="value" id="goal">General Wellness</div>
+          <div class="label">Current Goal</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Personal Details</h2>
+      <form id="profileForm" class="grid">
+        <div class="form-row">
+          <label class="col-6">
+            Full Name
+            <input id="pfName" type="text" required>
+          </label>
+          <label class="col-6">
+            Email
+            <input id="pfEmail" type="email" disabled>
+          </label>
+          <label class="col-4">
+            Age
+            <input id="pfAge" type="number" min="10" max="120">
+          </label>
+          <label class="col-4">
+            Gender
+            <select id="pfGender">
+              <option>Female</option>
+              <option>Male</option>
+              <option>Non-binary</option>
+              <option>Prefer not to say</option>
+            </select>
+          </label>
+          <label class="col-4">
+            Goal
+            <select id="pfGoal">
+              <option>General Wellness</option>
+              <option>Weight Management</option>
+              <option>Stress Reduction</option>
+              <option>Muscle Gain</option>
+              <option>Flexibility & Mobility</option>
+            </select>
+          </label>
+          <label class="col-6">
+            Height (cm)
+            <input id="pfHeight" type="number" min="100" max="230">
+          </label>
+          <label class="col-6">
+            Weight (kg)
+            <input id="pfWeight" type="number" min="25" max="250" step="0.1">
+          </label>
+        </div>
+        <div class="inline">
+          <button type="submit" class="btn primary">Save Profile</button>
+          <span class="muted" id="saveMsg" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>Quick Actions</h2>
+      </div>
+      <div class="grid cols-3">
+        <a class="btn" href="results.html">Start/Update Assessment</a>
+        <a class="btn" href="diet-chart.html">View Diet Chart</a>
+        <a class="btn" href="yoga-routine.html">View Yoga Routine</a>
+        <a class="btn" href="schedule.html">Generate Daily Schedule</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> IHWP</p>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="dashboard.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
+
+

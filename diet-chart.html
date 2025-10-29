@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IHWP Diet Chart</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">IHWP</h1>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a href="diet-chart.html" aria-current="page">Diet</a></li>
+          <li><a href="yoga-routine.html">Yoga</a></li>
+          <li><a href="schedule.html">Schedule</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="card">
+      <div class="section-title">
+        <h2>Your Diet Plan</h2>
+      </div>
+      <p class="muted">Personalized for your physical and mental profile.</p>
+      <div id="dietOut"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> IHWP</p>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const dietMap = {
+      Vata: {
+        summary: 'Warm, moist, grounding foods to balance dryness and variability.',
+        foods: ['Oats, rice, sweet potatoes', 'Ghee, olive oil', 'Stews and soups', 'Dates, ripe bananas', 'Ginger tea']
+      },
+      Pitta: {
+        summary: 'Cooling, calming foods to balance heat and intensity.',
+        foods: ['Cucumber, leafy greens', 'Sweet fruits (pear, melon)', 'Coconut water, milk', 'Basmati rice, quinoa', 'Mint, coriander']
+      },
+      Kapha: {
+        summary: 'Light, warming, stimulating foods to reduce heaviness.',
+        foods: ['Millets, barley', 'Light legumes', 'Steamed veggies', 'Spices (black pepper, turmeric)', 'Green tea']
+      }
+    };
+    const mentalAdjust = {
+      Sattva: ['Fresh, seasonal meals', 'Mindful eating', 'Moderate portions'],
+      Rajas: ['Reduce stimulants (coffee, energy drinks)', 'Hydrate well', 'Regular meal timing'],
+      Tamas: ['Colorful, fresh produce', 'Light dinners', 'Morning sunlight before breakfast']
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      IHWPAuth.requireAuth();
+      const p = IHWPAuth.getProfile();
+      const out = document.getElementById('dietOut');
+      const phys = p?.prakritiPhysical || 'Vata';
+      const ment = p?.prakritiMental || 'Sattva';
+      const base = dietMap[phys];
+      const mAdj = mentalAdjust[ment] || [];
+
+      out.innerHTML = `
+        <div class="grid cols-3">
+          <div class="stat"><div class="value">${phys}</div><div class="label">Physical</div></div>
+          <div class="stat"><div class="value">${ment}</div><div class="label">Mental</div></div>
+          <div class="stat"><div class="value">${p?.goal || 'General Wellness'}</div><div class="label">Goal</div></div>
+        </div>
+        <h3>Principles</h3>
+        <p>${base.summary}</p>
+        <h3>Recommended Foods</h3>
+        <ul>${base.foods.map(f => `<li>${f}</li>`).join('')}</ul>
+        <h3>Mental Balance Adjustments</h3>
+        <ul>${mAdj.map(f => `<li>${f}</li>`).join('')}</ul>
+        <h3>Sample Day</h3>
+        <table class="table">
+          <thead><tr><th>Meal</th><th>Menu</th></tr></thead>
+          <tbody>
+            <tr><td>Breakfast</td><td>${phys==='Pitta'?'Chia pudding with pear':'Warm porridge with stewed apples'}</td></tr>
+            <tr><td>Lunch</td><td>${phys==='Kapha'?'Millet salad with steamed veg & lentils':'Rice, dal, veggie curry'}</td></tr>
+            <tr><td>Snack</td><td>${ment==='Rajas'?'Herbal tea + nuts':'Fruit + yogurt (or plant-based)'}</td></tr>
+            <tr><td>Dinner</td><td>${phys==='Vata'?'Soup with sourdough':'Grain bowl with greens & tofu/paneer'}</td></tr>
+          </tbody>
+        </table>
+      `;
+    });
+  </script>
+</body>
+</html>
+
+

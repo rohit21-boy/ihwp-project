@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IHWP Yoga Routine</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">IHWP</h1>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a href="diet-chart.html">Diet</a></li>
+          <li><a href="yoga-routine.html" aria-current="page">Yoga</a></li>
+          <li><a href="schedule.html">Schedule</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="card">
+      <div class="section-title">
+        <h2>Your Yoga Routine</h2>
+      </div>
+      <div id="yogaOut"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> IHWP</p>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const yogaMap = {
+      Vata: {
+        style: 'Gentle, grounding, warm',
+        sequence: ['Sukhasana with breath', 'Cat-Cow', 'Low lunge', 'Child’s pose', 'Supine twists']
+      },
+      Pitta: {
+        style: 'Cooling, moderate intensity',
+        sequence: ['Moon salutations', 'Triangle (Trikonasana)', 'Forward folds', 'Pigeon (cooling focus)', 'Savasana with body scan']
+      },
+      Kapha: {
+        style: 'Dynamic, stimulating',
+        sequence: ['Sun salutations (Surya Namaskar)', 'Chair pose', 'Warrior flow', 'Boat pose', 'Bridge']
+      }
+    };
+    const breathwork = {
+      Sattva: ['Box breathing 4-4-4-4', '5–10 min meditation'],
+      Rajas: ['Alternate nostril (Nadi Shodhana)', 'Extended exhale 4-6'],
+      Tamas: ['Kapalabhati (if energy low)', 'Morning walk in sunlight']
+    };
+    document.addEventListener('DOMContentLoaded', () => {
+      IHWPAuth.requireAuth();
+      const p = IHWPAuth.getProfile();
+      const out = document.getElementById('yogaOut');
+      const phys = p?.prakritiPhysical || 'Vata';
+      const ment = p?.prakritiMental || 'Sattva';
+      const base = yogaMap[phys];
+      const pranayam = breathwork[ment] || [];
+
+      out.innerHTML = `
+        <div class="grid cols-3">
+          <div class="stat"><div class="value">${phys}</div><div class="label">Physical</div></div>
+          <div class="stat"><div class="value">${ment}</div><div class="label">Mental</div></div>
+          <div class="stat"><div class="value">${p?.goal || 'General Wellness'}</div><div class="label">Goal</div></div>
+        </div>
+        <h3>Style</h3>
+        <p>${base.style}</p>
+        <h3>Sequence (30–40 min)</h3>
+        <ol>${base.sequence.map(s => `<li>${s}</li>`).join('')}</ol>
+        <h3>Breathwork & Mindfulness</h3>
+        <ul>${pranayam.map(s => `<li>${s}</li>`).join('')}</ul>
+      `;
+    });
+  </script>
+</body>
+</html>
+
+

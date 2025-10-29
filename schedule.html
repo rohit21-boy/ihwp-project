@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IHWP Daily Schedule</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">IHWP</h1>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a href="diet-chart.html">Diet</a></li>
+          <li><a href="yoga-routine.html">Yoga</a></li>
+          <li><a href="schedule.html" aria-current="page">Schedule</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="card">
+      <div class="section-title">
+        <h2>Daily Schedule</h2>
+        <div class="inline right">
+          <label>
+            Goal
+            <select id="schGoal">
+              <option>General Wellness</option>
+              <option>Weight Management</option>
+              <option>Stress Reduction</option>
+              <option>Muscle Gain</option>
+              <option>Flexibility & Mobility</option>
+            </select>
+          </label>
+          <button class="btn" id="regen">Regenerate</button>
+        </div>
+      </div>
+      <p class="muted">Auto-tailored to your prakriti and goal. Times are suggestions—adjust to your routine.</p>
+      <table class="table" id="schTable"></table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> IHWP</p>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const baseBlocks = {
+      morning: [
+        { time: '06:30', act: 'Wake, hydration, sunlight (5–10 min)' },
+        { time: '06:45', act: 'Breathwork / Meditation (5–10 min)' },
+        { time: '07:00', act: 'Yoga session (30–40 min)' }
+      ],
+      midday: [
+        { time: '12:30', act: 'Mindful lunch' },
+        { time: '13:00', act: '10 min walk' }
+      ],
+      evening: [
+        { time: '18:30', act: 'Light dinner' },
+        { time: '21:30', act: 'Digital wind down, light reading' }
+      ]
+    };
+
+    const modifiers = {
+      Vata: [
+        { slot: 'morning', add: 'Warm shower and grounding music' },
+        { slot: 'evening', add: 'Stretching + warm herbal tea' }
+      ],
+      Pitta: [
+        { slot: 'morning', add: 'Cooling pranayama (Nadi Shodhana)' },
+        { slot: 'evening', add: 'Screen-free time, dim lights' }
+      ],
+      Kapha: [
+        { slot: 'morning', add: 'Brisk walk or light jog (10–15 min)' },
+        { slot: 'midday', add: 'Stair breaks / frequent movement' }
+      ]
+    };
+
+    const goalMods = {
+      'Weight Management': [
+        { slot: 'evening', add: 'No late-night snacks; herbal tea ok' }
+      ],
+      'Stress Reduction': [
+        { slot: 'morning', add: 'Gratitude journaling (3 lines)' },
+        { slot: 'evening', add: 'Yoga nidra (10–15 min)' }
+      ],
+      'Muscle Gain': [
+        { slot: 'morning', add: 'Strength work 2–3x/week (alternate with yoga)' }
+      ],
+      'Flexibility & Mobility': [
+        { slot: 'evening', add: 'Extra mobility (hips/shoulders) 10 min' }
+      ]
+    };
+
+    function generateSchedule(phys, goal) {
+      const table = [];
+      const blocks = JSON.parse(JSON.stringify(baseBlocks));
+      const physList = modifiers[phys] || [];
+      const goalList = goalMods[goal] || [];
+      [...physList, ...goalList].forEach(m => {
+        const arr = blocks[m.slot];
+        if (arr) arr.push({ time: '—', act: m.add });
+      });
+      ['morning', 'midday', 'evening'].forEach(slot => {
+        blocks[slot].forEach(item => table.push({ ...item, slot }));
+      });
+      return table;
+    }
+
+    function renderSchedule(rows) {
+      const el = document.getElementById('schTable');
+      el.innerHTML = '<thead><tr><th>Time</th><th>Activity</th><th>Block</th></tr></thead>' +
+        '<tbody>' + rows.map(r => `<tr><td>${r.time}</td><td>${r.act}</td><td>${r.slot}</td></tr>`).join('') + '</tbody>';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      IHWPAuth.requireAuth();
+      const p = IHWPAuth.getProfile();
+      const phys = p?.prakritiPhysical || 'Vata';
+      const goalSel = document.getElementById('schGoal');
+      goalSel.value = p?.goal || 'General Wellness';
+
+      renderSchedule(generateSchedule(phys, goalSel.value));
+
+      document.getElementById('regen').addEventListener('click', () => {
+        renderSchedule(generateSchedule(phys, goalSel.value));
+      });
+    });
+  </script>
+</body>
+</html>
+
+
